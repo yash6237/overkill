@@ -1,13 +1,5 @@
 import { z } from "zod";
-
-export const LEAD_KINDS = ["report", "call", "price_alert"] as const;
-export const SPEND_BANDS = [
-  "Under $1k",
-  "$1k to $5k",
-  "$5k to $25k",
-  "$25k to $100k",
-  "Over $100k",
-] as const;
+import { LEAD_KINDS, SPEND_BANDS } from "./lead-options";
 
 const optionalText = (max: number) =>
   z
