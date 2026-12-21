@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAX_DESCRIPTION_LENGTH, MIN_DESCRIPTION_LENGTH } from "@/lib/intake/schema";
+import { MAX_DESCRIPTION_LENGTH, MIN_DESCRIPTION_LENGTH } from "@/lib/workload/constants";
 import { failure, guarded, readBody } from "@/lib/server/http";
 import { runIntake, type IntakeFailure } from "@/lib/server/intake";
 import { LIMITS_PER_IP, clientIp, withinLimit } from "@/lib/server/rate-limit";

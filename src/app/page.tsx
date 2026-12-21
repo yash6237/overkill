@@ -1,69 +1,84 @@
-import Image from "next/image";
+import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
+import { WorkloadTool } from "@/components/tool/WorkloadTool";
+import { PRICES_CHECKED_ON } from "@/lib/catalog";
+
+const FAQ: { question: string; answer: React.ReactNode }[] = [
+  {
+    question: "How accurate is this?",
+    answer: (
+      <>
+        Costs are exact for the numbers you enter: official per-token prices, multiplied out. The
+        savings are estimates. They assume a new model writes about as many tokens as your current
+        one, and that public benchmarks say something about your task. Test before you switch.{" "}
+        <Link href="/methodology" className="link">
+          See the full method
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "Is my data stored?",
+    answer:
+      "Your report is: the models, volumes and savings, at a link only you have until you share it. Your description is sent to Claude to fill in the form and is not stored by us. The names you give workloads stay in your browser. We store your email only if you type it in.",
+  },
+  {
+    question: "Does an AI work out the savings?",
+    answer:
+      "No. AI only reads your description and fills in the form, and you check it. Every cost and recommendation is ordinary code with the same answer every time.",
+  },
+  {
+    question: "Why does it say to keep my model?",
+    answer:
+      "Because switching costs you testing time. We only suggest it when a model that meets your quality bar saves at least 10%. If your setup is already efficient, we say so.",
+  },
+  {
+    question: "What does Meterline get out of this?",
+    answer:
+      "If your savings are over $1,000 a month, we offer you a call about Meterline's discounted capacity. It is always shown separately and never changes which model we recommend.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <SiteHeader>
+        <Link href="/methodology" className="link">
+          How it works
+        </Link>
+      </SiteHeader>
+      <main id="main">
+        <WorkloadTool>
+          <div>
+            <h1 className="wide text-[2.6rem] leading-[0.98] sm:text-6xl">
+              Stop paying frontier prices for easy requests
+            </h1>
+            <p className="mt-5 max-w-xl text-lg sm:text-xl">
+              Describe how you use LLM APIs. Get a free breakdown of what to switch, cache or batch,
+              and what each change saves.
+            </p>
+            <p className="mt-5 text-sm font-semibold">
+              No login. Official prices from 7 providers, checked{" "}
+              <time dateTime={PRICES_CHECKED_ON}>{PRICES_CHECKED_ON}</time>.
+            </p>
+          </div>
+        </WorkloadTool>
+
+        <section className="px-5 pb-16 sm:px-8 sm:pb-24">
+          <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-6 border-t border-line pt-12 lg:grid-cols-[1fr_2fr]">
+            <h2 className="wide text-2xl sm:text-3xl">Fair questions</h2>
+            <dl className="grid gap-7">
+              {FAQ.map(({ question, answer }) => (
+                <div key={question}>
+                  <dt className="text-lg font-bold">{question}</dt>
+                  <dd className="mt-1.5 max-w-2xl">{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </main>
-    </div>
+    </>
   );
 }

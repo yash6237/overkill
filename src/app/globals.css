@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-tape: #ffd21f;
+  --color-ink: #14171f;
+  --color-muted: #555c6b;
+  --color-line: #d5d9e1;
+  --color-field: #868e9d;
+  --color-page: #f1f3f6;
+  --color-alarm: #b3261e;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The wide cut of Archivo. For the wordmark, headlines and headline figures only. */
+@utility wide {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Spend that a lever removes. The one place the hazard stripes are allowed to appear. */
+@utility stripes {
+  background: repeating-linear-gradient(-45deg, var(--color-ink) 0 5px, var(--color-tape) 5px 12px);
+}
+
+@utility control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-field);
+  border-radius: 0.375rem;
+  background-color: #fff;
+  color: var(--color-ink);
+
+  &:user-invalid,
+  &[aria-invalid="true"] {
+    border-color: var(--color-alarm);
+    box-shadow: 0 0 0 1px var(--color-alarm);
+  }
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.375rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms;
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+}
+
+@utility button-solid {
+  background-color: var(--color-ink);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: #333a49;
+  }
+}
+
+@utility button-plain {
+  background-color: transparent;
+  color: var(--color-ink);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    color: #fff;
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }

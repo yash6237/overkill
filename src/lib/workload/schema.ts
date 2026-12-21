@@ -1,39 +1,8 @@
 import { z } from "zod";
 import { MODEL_IDS, PROVIDER_IDS, type ProviderId } from "@/lib/catalog";
+import { LIMITS, QUALITY_REQUIREMENTS, TASK_TYPES } from "./constants";
 
-export const TASK_TYPES = [
-  "chat",
-  "classification",
-  "summarisation",
-  "code",
-  "rag",
-  "agentic",
-] as const;
-
-export const QUALITY_REQUIREMENTS = ["frontier", "good_enough", "cheapest"] as const;
-
-export const TASK_LABELS: Record<(typeof TASK_TYPES)[number], string> = {
-  chat: "Chat",
-  classification: "Classification / extraction",
-  summarisation: "Summarisation",
-  code: "Code generation",
-  rag: "RAG / Q&A",
-  agentic: "Agentic / multi-step",
-};
-
-export const QUALITY_LABELS: Record<(typeof QUALITY_REQUIREMENTS)[number], string> = {
-  frontier: "Must stay frontier",
-  good_enough: "Good enough is fine",
-  cheapest: "Cheapest that works",
-};
-
-export const LIMITS = {
-  lines: 8,
-  labelLength: 60,
-  requestsPerMonth: 10_000_000_000,
-  inputTokens: 1_000_000,
-  outputTokens: 200_000,
-} as const;
+export * from "./constants";
 
 const share = z.number().min(0).max(1);
 

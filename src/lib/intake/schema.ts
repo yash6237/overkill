@@ -8,9 +8,6 @@ import {
   type WorkloadLine,
 } from "@/lib/workload/schema";
 
-export const MAX_DESCRIPTION_LENGTH = 2_000;
-export const MIN_DESCRIPTION_LENGTH = 15;
-
 /** The fields a user can check, named as in WorkloadLine. */
 export const INTAKE_FIELDS = [
   "modelId",
