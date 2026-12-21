@@ -12,23 +12,27 @@ export class DatabaseUnavailableError extends Error {
   override name = "DatabaseUnavailableError";
 }
 
-let connection: Promise<Database> | undefined;
+/**
+ * Kept on globalThis because Next.js loads this module separately for pages and for API routes.
+ * Two PGlite instances on one folder do not see each other's writes.
+ */
+const shared = globalThis as typeof globalThis & { overkillDatabase?: Promise<Database> };
 
 /**
  * Neon over HTTP in production. Locally, PGlite: real Postgres compiled to WebAssembly, so
  * development and tests run the same SQL without anyone installing a database.
  */
 export function getDatabase(): Promise<Database> {
-  connection ??= connect().catch((error: unknown) => {
-    connection = undefined; // Let the next request retry instead of caching the failure.
+  shared.overkillDatabase ??= connect().catch((error: unknown) => {
+    shared.overkillDatabase = undefined; // Let the next request retry instead of caching the failure.
     throw error;
   });
-  return connection;
+  return shared.overkillDatabase;
 }
 
 /** Lets tests supply their own database. */
 export function setDatabase(database: Database | undefined): void {
-  connection = database ? Promise.resolve(database) : undefined;
+  shared.overkillDatabase = database ? Promise.resolve(database) : undefined;
 }
 
 async function connect(): Promise<Database> {
@@ -48,7 +52,12 @@ async function connectNeon(url: string): Promise<Database> {
 
 async function connectLocal(): Promise<Database> {
   if (env.isProduction) throw new DatabaseUnavailableError("DATABASE_URL is not set");
-  const { PGlite } = await import("@electric-sql/pglite");
+  const [{ PGlite }, { mkdir }] = await Promise.all([
+    import("@electric-sql/pglite"),
+    import("node:fs/promises"),
+  ]);
+  // PGlite creates its own folder but not the parent, which a fresh clone does not have.
+  await mkdir(".data", { recursive: true });
   return wrapPglite(new PGlite(".data/postgres"));
 }
 

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
+  },
   // Only used in development, and it ships a WebAssembly build that should not be bundled.
   serverExternalPackages: ["@electric-sql/pglite"],
   poweredByHeader: false,
