@@ -40,7 +40,10 @@ export function describeReason(
 ): string {
   const task = TASK_NOUNS[line.task];
   if (switches(stay, chosen)) {
-    return `${chosen.model.name} is ${tierFor(chosen.model.id, line.task)} tier for ${task}, so it clears the bar you set (${requiredTier}) for less.`;
+    const tier = tierFor(chosen.model.id, line.task);
+    const fit =
+      tier === requiredTier ? "the level you need" : `above the ${requiredTier} level you need`;
+    return `${chosen.model.name} rates ${tier} for ${task}, ${fit}, and costs less.`;
   }
   if (currentCost - chosen.final > currentCost * 0.01) {
     return `Keep ${stay.model.name}: no other model that meets your bar is enough cheaper to justify switching, but you can pay less for it.`;

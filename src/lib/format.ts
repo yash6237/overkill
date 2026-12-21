@@ -17,9 +17,9 @@ export function formatUsd(value: number): string {
   return Math.abs(rounded) < 100 && rounded !== 0 ? cents.format(rounded) : whole.format(rounded);
 }
 
-/** Per-token prices, e.g. $0.075 or $10. */
+/** Per-token prices, e.g. $0.075, $2.50 or $10. */
 export function formatRate(value: number): string {
-  return `$${value.toLocaleString("en-US", { minimumFractionDigits: value < 1 ? 2 : 0, maximumFractionDigits: 4 })}`;
+  return `$${value.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 4 })}`;
 }
 
 export function formatCount(value: number): string {
