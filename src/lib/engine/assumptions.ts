@@ -19,8 +19,8 @@ export const BATCH_CACHE_HIT_RATE = 0.5;
  * Share of live requests a router can send one quality tier down.
  * RouteLLM kept 95% of GPT-4's quality while cutting cost by over 85% on MT Bench, 45% on MMLU and
  * 35% on GSM8K. The spread shows how much this depends on the traffic, so we stay below the worst of
- * those results, and lower still where one bad step ruins the whole run. Classification gets none: its requests are already uniformly easy,
- * so the right move is a smaller model for all of them.
+ * those results, and lower still where one bad step ruins the whole run. Classification gets none:
+ * its requests are already uniformly easy, so the right move is a smaller model for all of them.
  * https://lmsys.org/blog/2024-07-01-routellm/
  */
 export const EASY_REQUEST_SHARE: Record<TaskType, number> = {

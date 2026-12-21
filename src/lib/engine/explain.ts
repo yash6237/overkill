@@ -46,9 +46,9 @@ export function describeReason(
     return `${chosen.model.name} rates ${tier} for ${task}, ${fit}, and costs less.`;
   }
   if (currentCost - chosen.final > currentCost * 0.01) {
-    return `Keep ${stay.model.name}: no other model that meets your bar is enough cheaper to justify switching, but you can pay less for it.`;
+    return "No other model that meets your bar is enough cheaper to justify switching, but you can pay less for this one.";
   }
-  return `Keep ${stay.model.name} as it is: we found nothing that would make a real difference.`;
+  return "We found nothing that would make a real difference.";
 }
 
 export function describeLevers(

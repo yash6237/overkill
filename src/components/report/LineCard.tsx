@@ -59,7 +59,9 @@ export function LineCard({ result, index, reportId }: Props) {
         </dl>
       </div>
 
-      <h4 className="mt-8 font-bold">What to do, in order</h4>
+      <h4 className="mt-8 font-bold">
+        {result.savings > 0.005 ? "What to do, in order" : "What we checked"}
+      </h4>
       <ol className="mt-2 divide-y divide-line border-y border-line">
         {result.levers.map((lever) => (
           <li key={lever.lever} className="flex items-baseline justify-between gap-6 py-2.5">
