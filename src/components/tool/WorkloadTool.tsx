@@ -14,12 +14,15 @@ import {
   emptyLine,
   fieldId,
   fromIntake,
+  fromUsage,
   numberError,
   toWorkload,
   type DraftLine,
 } from "./draft";
 import { IntakeBox } from "./IntakeBox";
 import { LineEditor } from "./LineEditor";
+import { UsageImport } from "./UsageImport";
+import type { MonthlyUsage } from "@/lib/usage-import";
 import { updateDraft, useDraft } from "./store";
 
 // Only needed when a report cannot be saved, so most visitors never download it.
@@ -70,6 +73,20 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
     setNotice(`We found ${jobs}. Check the numbers before you continue.`);
     heading.current?.focus();
     heading.current?.scrollIntoView();
+  }
+
+  function applyUsage(lines: MonthlyUsage[], skipped: string) {
+    updateDraft((current) => ({
+      ...current,
+      lines: lines.map((line) => fromUsage(line, crypto.randomUUID())),
+    }));
+    setShowErrors(false);
+    setUnsaved(null);
+    const jobs = lines.length === 1 ? "1 model" : `${lines.length} models`;
+    setNotice(
+      `We read ${jobs} from your file. Pick the task and quality for each. ${skipped}`.trim(),
+    );
+    heading.current?.focus();
   }
 
   async function calculate(event: React.FormEvent) {
@@ -129,9 +146,11 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
             <p className="mt-2 max-w-2xl text-muted">
               Values marked{" "}
               <span className="bg-tape px-1.5 py-0.5 font-bold text-ink">Our guess</span> were not
-              in your description. Nothing is calculated until you press the button.
+              in your description or file. Nothing is calculated until you press the button.
             </p>
           )}
+
+          <UsageImport onImport={applyUsage} />
 
           <div className="mt-6 grid gap-4">
             {draft.lines.map((line, index) => (

@@ -1,5 +1,6 @@
 import type { ProviderId, QualityRequirement, TaskType } from "@/lib/catalog";
 import type { IntakeField, IntakeLine } from "@/lib/intake/schema";
+import type { MonthlyUsage } from "@/lib/usage-import";
 import { LIMITS } from "@/lib/workload/constants";
 import type { Workload, WorkloadLine } from "@/lib/workload/schema";
 
@@ -86,6 +87,28 @@ export function fromIntake({ line, inferred }: IntakeLine, id: string): DraftLin
     repeatedPrefix: Math.round(line.repeatedPrefixShare * 100),
     deferrable: Math.round(line.deferrableShare * 100),
     inferred,
+  };
+}
+
+/**
+ * A usage file says how much each model was used, but not what for, so task and quality are
+ * marked as our guess. Cached and batched shares are measured, so they count as already in use.
+ */
+export function fromUsage(usage: MonthlyUsage, id: string): DraftLine {
+  const cached = Math.round(usage.cachedShare * 100);
+  const batched = Math.round(usage.batchShare * 100);
+  return {
+    ...emptyLine(id),
+    label: usage.fileModel.slice(0, LIMITS.labelLength),
+    modelId: usage.modelId,
+    requestsPerMonth: usage.requestsPerMonth.toLocaleString("en-US"),
+    inputTokens: usage.inputTokens.toLocaleString("en-US"),
+    outputTokens: usage.outputTokens.toLocaleString("en-US"),
+    repeatedPrefix: cached,
+    deferrable: batched,
+    alreadyCaching: cached > 0,
+    alreadyBatching: batched > 0,
+    inferred: ["task", "quality"],
   };
 }
 
