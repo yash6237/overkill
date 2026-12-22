@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WorkloadTool } from "@/components/tool/WorkloadTool";
-import { PRICES_CHECKED_ON } from "@/lib/catalog";
+import { MODELS, PRICES_CHECKED_ON, PROVIDER_IDS } from "@/lib/catalog";
 
 const FAQ: { question: string; answer: React.ReactNode }[] = [
   {
@@ -51,16 +51,33 @@ export default function Home() {
       <main id="main">
         <WorkloadTool>
           <div>
-            <h1 className="wide text-[2.6rem] leading-[0.98] sm:text-6xl">
-              Stop paying frontier prices for easy requests
+            <p className="eyebrow flex items-center gap-2 text-accent-bright">
+              <span className="size-1.5 rounded-full bg-accent-bright glow shadow-[0_0_12px_#34d399]" />
+              Free LLM cost check
+            </p>
+            <h1 className="wide mt-5 text-[2.6rem] leading-[0.98] sm:text-6xl">
+              Stop paying frontier prices for <span className="money">easy requests</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg text-white/80 sm:text-xl">
               Describe how you use LLM APIs. Get a free breakdown of what to switch, cache or batch,
               and what each change saves.
             </p>
-            <p className="mt-5 text-sm font-semibold">
-              No login. Official prices from 7 providers, checked{" "}
-              <time dateTime={PRICES_CHECKED_ON}>{PRICES_CHECKED_ON}</time>.
+            <dl className="mt-9 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10">
+              {[
+                [String(MODELS.filter((model) => !model.legacy).length), "current models priced"],
+                [String(PROVIDER_IDS.length), "providers compared"],
+                ["0", "sign-ups needed"],
+              ].map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse bg-night/80 px-4 py-3">
+                  <dt className="text-xs text-haze">{label}</dt>
+                  <dd className="wide text-2xl tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-sm text-haze">
+              Official list prices, checked{" "}
+              <time dateTime={PRICES_CHECKED_ON}>{PRICES_CHECKED_ON}</time>, with every source on
+              the method page.
             </p>
           </div>
         </WorkloadTool>

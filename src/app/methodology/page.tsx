@@ -57,148 +57,155 @@ export default function Methodology() {
           Check your bill
         </Link>
       </SiteHeader>
-      <main id="main" className="px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16">
-          <div>
-            <h1 className="wide text-4xl sm:text-6xl">How we get the numbers</h1>
-            <p className="mt-5 max-w-2xl text-lg">
+      <main id="main">
+        <div className="stage px-5 py-14 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <p className="eyebrow text-accent-bright">Methodology</p>
+            <h1 className="wide mt-4 text-4xl sm:text-6xl">How we get the numbers</h1>
+            <p className="mt-5 max-w-2xl text-lg text-white/80">
               No AI is involved in any cost or recommendation. Here is everything that is, so you
               can disagree with it.
             </p>
           </div>
-
-          <section>
-            <h2 className="wide text-2xl sm:text-3xl">Four levers, in this order</h2>
-            <ol className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-2">
-              {STEPS.map((step, index) => (
-                <li key={step.name} className="border-t-2 border-ink pt-4">
-                  <h3 className="text-lg font-bold">
-                    {index + 1}. {step.name}
-                  </h3>
-                  <p className="mt-2">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 max-w-2xl">
-              Meterline&apos;s {formatPercent(METERLINE_DISCOUNT)} discount is worked out on the
-              optimised bill and shown separately. It is never part of the savings figure.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="wide text-2xl sm:text-3xl">Quality tiers</h2>
-            <p className="mt-3 max-w-2xl">
-              Each tier compares a model with the best one on the public benchmarks closest to the
-              task, using{" "}
-              <a href="https://artificialanalysis.ai/leaderboards/models" className="link">
-                Artificial Analysis
-              </a>{" "}
-              scores read on {BENCHMARKS_CHECKED_ON}.
-            </p>
-            <Table label="Quality tier of each model by task">
-              <thead>
-                <tr>
-                  <Th>Model</Th>
-                  {TASK_TYPES.map((task) => (
-                    <Th key={task}>{TASK_LABELS[task]}</Th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {current.map((model) => (
-                  <tr key={model.id} className="border-t border-line">
-                    <RowHeader>
-                      {model.name}
-                      {BENCHMARKS[model.id]?.effort === "max" && " †"}
-                      {!isScored(model.id) && " ‡"}
-                    </RowHeader>
-                    {TASK_TYPES.map((task) => {
-                      const tier = tierFor(model.id, task);
-                      return (
-                        <td
-                          key={task}
-                          className={`px-3 py-2 capitalize ${tier === "frontier" ? "font-bold" : ""} ${tier === "light" ? "text-muted" : ""}`}
-                        >
-                          {tier}
-                        </td>
-                      );
-                    })}
-                  </tr>
+        </div>
+        <div className="px-5 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16">
+            <section>
+              <h2 className="wide text-2xl sm:text-3xl">Four levers, in this order</h2>
+              <ol className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-2">
+                {STEPS.map((step, index) => (
+                  <li key={step.name} className="card p-5 sm:p-6">
+                    <h3 className="flex items-center gap-3 text-lg font-bold">
+                      <span className="wide grid size-8 place-items-center rounded-lg bg-night text-sm text-accent-bright">
+                        {index + 1}
+                      </span>
+                      {step.name}
+                    </h3>
+                    <p className="mt-2">{step.body}</p>
+                  </li>
                 ))}
-              </tbody>
-            </Table>
-            <p className="mt-3 max-w-2xl text-sm text-muted">
-              † Only scored at its most expensive setting, so held one tier lower. ‡ No current
-              score, so treated as light and rarely recommended.
-            </p>
-          </section>
+              </ol>
+              <p className="mt-8 max-w-2xl">
+                Meterline&apos;s {formatPercent(METERLINE_DISCOUNT)} discount is worked out on the
+                optimised bill and shown separately. It is never part of the savings figure.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="wide text-2xl sm:text-3xl">Prices</h2>
-            <p className="mt-3 max-w-2xl">
-              US dollars per 1M tokens at standard rates, read from each provider&apos;s own page on{" "}
-              {PRICES_CHECKED_ON}. DeepSeek is shown at its peak price.
-            </p>
-            <Table label="Model prices per 1M tokens">
-              <thead>
-                <tr>
-                  <Th>Model</Th>
-                  <Th numeric>Input</Th>
-                  <Th numeric>Output</Th>
-                  <Th numeric>Cache read</Th>
-                  <Th numeric>Cache write</Th>
-                </tr>
-              </thead>
-              {PROVIDER_IDS.map((provider) => (
-                <tbody key={provider}>
-                  <tr className="border-t border-line bg-page">
-                    <th colSpan={5} scope="rowgroup" className="px-3 py-2 text-left">
-                      <a href={PROVIDERS[provider].pricingUrl} className="link font-bold">
-                        {PROVIDERS[provider].name}
-                      </a>
-                    </th>
+            <section>
+              <h2 className="wide text-2xl sm:text-3xl">Quality tiers</h2>
+              <p className="mt-3 max-w-2xl">
+                Each tier compares a model with the best one on the public benchmarks closest to the
+                task, using{" "}
+                <a href="https://artificialanalysis.ai/leaderboards/models" className="link">
+                  Artificial Analysis
+                </a>{" "}
+                scores read on {BENCHMARKS_CHECKED_ON}.
+              </p>
+              <Table label="Quality tier of each model by task">
+                <thead>
+                  <tr>
+                    <Th>Model</Th>
+                    {TASK_TYPES.map((task) => (
+                      <Th key={task}>{TASK_LABELS[task]}</Th>
+                    ))}
                   </tr>
-                  {MODELS.filter((model) => model.provider === provider).map((model) => (
+                </thead>
+                <tbody>
+                  {current.map((model) => (
                     <tr key={model.id} className="border-t border-line">
-                      <RowHeader>{model.name}</RowHeader>
-                      {[
-                        model.rates.input,
-                        model.rates.output,
-                        model.rates.cacheRead,
-                        model.rates.cacheWrite,
-                      ].map((rate, column) => (
-                        <td key={column} className="px-3 py-2 text-right tabular-nums">
-                          {rate === null ? "None" : formatRate(rate)}
-                        </td>
-                      ))}
+                      <RowHeader>
+                        {model.name}
+                        {BENCHMARKS[model.id]?.effort === "max" && " †"}
+                        {!isScored(model.id) && " ‡"}
+                      </RowHeader>
+                      {TASK_TYPES.map((task) => {
+                        const tier = tierFor(model.id, task);
+                        return (
+                          <td
+                            key={task}
+                            className={`px-3 py-2 capitalize ${tier === "frontier" ? "font-bold" : ""} ${tier === "light" ? "text-muted" : ""}`}
+                          >
+                            {tier}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>
-              ))}
-            </Table>
-          </section>
+              </Table>
+              <p className="mt-3 max-w-2xl text-sm text-muted">
+                † Only scored at its most expensive setting, so held one tier lower. ‡ No current
+                score, so treated as light and rarely recommended.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="wide text-2xl sm:text-3xl">What we cannot know</h2>
-            <ul className="mt-4 grid max-w-2xl list-disc gap-3 pl-5">
-              <li>
-                How many tokens a new model will write. Models that reason longer cost more than
-                their price suggests. Each switch shows how much more output it can absorb.
-              </li>
-              <li>
-                Whether your bill already includes caching. OpenAI, Google, DeepSeek and Groq apply
-                it automatically. Tick the box in the form if yours does.
-              </li>
-              <li>
-                How well a model does on your prompts. Benchmarks narrow the list. Your own tests
-                decide.
-              </li>
-              <li>
-                How different tokenizers split the same text, except between Claude generations,
-                where Anthropic documents a difference of about 30% and we include it.
-              </li>
-            </ul>
-          </section>
+            <section>
+              <h2 className="wide text-2xl sm:text-3xl">Prices</h2>
+              <p className="mt-3 max-w-2xl">
+                US dollars per 1M tokens at standard rates, read from each provider&apos;s own page
+                on {PRICES_CHECKED_ON}. DeepSeek is shown at its peak price.
+              </p>
+              <Table label="Model prices per 1M tokens">
+                <thead>
+                  <tr>
+                    <Th>Model</Th>
+                    <Th numeric>Input</Th>
+                    <Th numeric>Output</Th>
+                    <Th numeric>Cache read</Th>
+                    <Th numeric>Cache write</Th>
+                  </tr>
+                </thead>
+                {PROVIDER_IDS.map((provider) => (
+                  <tbody key={provider}>
+                    <tr className="border-t border-line bg-page">
+                      <th colSpan={5} scope="rowgroup" className="px-3 py-2 text-left">
+                        <a href={PROVIDERS[provider].pricingUrl} className="link font-bold">
+                          {PROVIDERS[provider].name}
+                        </a>
+                      </th>
+                    </tr>
+                    {MODELS.filter((model) => model.provider === provider).map((model) => (
+                      <tr key={model.id} className="border-t border-line">
+                        <RowHeader>{model.name}</RowHeader>
+                        {[
+                          model.rates.input,
+                          model.rates.output,
+                          model.rates.cacheRead,
+                          model.rates.cacheWrite,
+                        ].map((rate, column) => (
+                          <td key={column} className="px-3 py-2 text-right tabular-nums">
+                            {rate === null ? "None" : formatRate(rate)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </Table>
+            </section>
+
+            <section>
+              <h2 className="wide text-2xl sm:text-3xl">What we cannot know</h2>
+              <ul className="mt-4 grid max-w-2xl list-disc gap-3 pl-5">
+                <li>
+                  How many tokens a new model will write. Models that reason longer cost more than
+                  their price suggests. Each switch shows how much more output it can absorb.
+                </li>
+                <li>
+                  Whether your bill already includes caching. OpenAI, Google, DeepSeek and Groq
+                  apply it automatically. Tick the box in the form if yours does.
+                </li>
+                <li>
+                  How well a model does on your prompts. Benchmarks narrow the list. Your own tests
+                  decide.
+                </li>
+                <li>
+                  How different tokenizers split the same text, except between Claude generations,
+                  where Anthropic documents a difference of about 30% and we include it.
+                </li>
+              </ul>
+            </section>
+          </div>
         </div>
       </main>
     </>

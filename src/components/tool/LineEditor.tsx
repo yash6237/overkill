@@ -59,7 +59,7 @@ export function LineEditor({ line, index, showErrors, onChange, onRemove }: Prop
         aria-valuetext={`${line[key]} percent`}
         aria-describedby={`${id(key)}-hint`}
         onChange={(event) => onChange({ [key]: Number(event.target.value) }, field)}
-        className="h-11 w-full cursor-pointer accent-ink"
+        className="h-11 w-full cursor-pointer accent-accent-deep"
       />
     </Field>
   );
@@ -70,14 +70,14 @@ export function LineEditor({ line, index, showErrors, onChange, onRemove }: Prop
         type="checkbox"
         checked={line[key]}
         onChange={(event) => onChange({ [key]: event.target.checked })}
-        className="size-5 shrink-0 accent-ink"
+        className="size-5 shrink-0 accent-accent-deep"
       />
       {label}
     </label>
   );
 
   return (
-    <fieldset className="rounded-lg bg-white p-5 sm:p-7">
+    <fieldset className="card p-5 sm:p-7">
       <legend className="sr-only">Workload {index + 1}</legend>
       <div className="flex items-end gap-4">
         <div className="grow">

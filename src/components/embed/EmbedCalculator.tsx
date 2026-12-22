@@ -107,7 +107,7 @@ export function EmbedCalculator({ siteUrl }: { siteUrl: string }) {
   );
 
   return (
-    <div ref={root} className="rounded-lg border-2 border-ink bg-white p-5" data-embed>
+    <div ref={root} className="card p-5" data-embed>
       <p className="wide text-xl">Is your LLM bill overkill?</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
@@ -155,15 +155,15 @@ export function EmbedCalculator({ siteUrl }: { siteUrl: string }) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-md bg-tape p-4" role="status">
+      <div className="mt-5 rounded-xl bg-night p-4 text-white" role="status">
         {!line ? (
           <p className="font-semibold">Use numbers like 50000 or 50k.</p>
         ) : saving >= 1 ? (
           <p>
-            <span className="wide block text-3xl tabular-nums">
+            <span className="wide money block text-3xl tabular-nums">
               {formatUsd(saving * 12)} a year
             </span>
-            <span className="mt-1 block text-sm">
+            <span className="mt-1 block text-sm text-white/80">
               by moving to {getModel(line.recommendedModelId).name}, before caching and batching.
               Today: {formatUsd(line.currentCost)} a month.
             </span>

@@ -5,8 +5,11 @@ import { ImageResponse } from "next/og";
 
 export const SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 };
 
-const INK = "#14171f";
-const TAPE = "#ffd21f";
+const NIGHT = "#060a13";
+const WHITE = "#ffffff";
+const EMERALD = "#34d399";
+const DEEP = "#064e3b";
+const SLATE = "#3b4a63";
 
 interface SocialImage {
   kicker: string;
@@ -35,14 +38,14 @@ export async function socialImage({ kicker, headline, bars, footer }: SocialImag
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "56px 64px",
-        background: TAPE,
-        color: INK,
+        background: `radial-gradient(1000px 700px at 100% 0%, rgba(16,185,129,0.42), transparent 65%), ${NIGHT}`,
+        color: WHITE,
         fontFamily: "Archivo",
         fontSize: 34,
       }}
     >
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex" }}>{kicker}</div>
+        <div style={{ display: "flex", color: EMERALD }}>{kicker}</div>
         <div
           style={{
             display: "flex",
@@ -88,14 +91,14 @@ export async function socialImage({ kicker, headline, bars, footer }: SocialImag
 function Bar({ width, cut = 0, label }: { width: number; cut?: number; label: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", height: 60 }}>
-      <div style={{ display: "flex", width, height: 60, background: INK }} />
+      <div style={{ display: "flex", width, height: 60, background: SLATE, borderRadius: 6 }} />
       {cut > 0 && (
         <div
           style={{
             display: "flex",
             width: cut,
             height: 60,
-            backgroundImage: `repeating-linear-gradient(-45deg, ${INK} 0px, ${INK} 6px, ${TAPE} 6px, ${TAPE} 18px)`,
+            backgroundImage: `repeating-linear-gradient(-45deg, ${DEEP} 0px, ${DEEP} 8px, ${EMERALD} 8px, ${EMERALD} 16px)`,
           }}
         />
       )}

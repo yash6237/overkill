@@ -34,11 +34,11 @@ export function IntakeBox({ onRead }: { onRead: (lines: IntakeLine[]) => void })
   }
 
   return (
-    <form onSubmit={read} noValidate>
+    <form onSubmit={read} noValidate className="glass rounded-2xl p-5 sm:p-7">
       <label htmlFor="description" className="block font-bold">
         How do you use LLMs?
       </label>
-      <p id="description-hint" className="mt-1 text-sm">
+      <p id="description-hint" className="mt-1 text-sm text-haze">
         Which model, what for, how often. Rough numbers are fine.
       </p>
       <textarea
@@ -49,7 +49,7 @@ export function IntakeBox({ onRead }: { onRead: (lines: IntakeLine[]) => void })
         onChange={(event) => setDescription(event.target.value)}
         placeholder={EXAMPLE}
         aria-describedby="description-hint intake-problem"
-        className="control mt-3 border-2 border-ink text-lg leading-snug placeholder:text-muted"
+        className="control control-dark mt-3 text-lg leading-snug"
       />
       <div id="intake-problem" role="alert">
         {problem && (
@@ -61,20 +61,20 @@ export function IntakeBox({ onRead }: { onRead: (lines: IntakeLine[]) => void })
           {status === "reading" ? "Reading…" : "Fill in my workload"}
         </button>
         {description ? (
-          <a href="#workload" className="link font-semibold">
+          <a href="#workload" className="link font-semibold text-accent-bright">
             Skip to the form
           </a>
         ) : (
           <button
             type="button"
-            className="link cursor-pointer font-semibold"
+            className="link cursor-pointer font-semibold text-accent-bright"
             onClick={() => setDescription(EXAMPLE)}
           >
             Use the example
           </button>
         )}
       </div>
-      <p className="mt-3 text-sm">
+      <p className="mt-4 text-sm text-haze">
         Claude reads this text to fill in the form. We do not store it. Leave out customer names.
       </p>
     </form>

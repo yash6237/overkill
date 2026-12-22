@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * Two surfaces. "Night" is the dark stage for headlines, the live 3D backdrop and the big numbers.
+ * Everything people read or fill in sits on light paper. Emerald means money saved, and only that.
+ */
 @theme {
-  --color-tape: #ffd21f;
-  --color-ink: #14171f;
-  --color-muted: #555c6b;
-  --color-line: #d5d9e1;
-  --color-field: #868e9d;
-  --color-page: #f1f3f6;
+  --color-night: #060a13;
+  --color-night-2: #0c1322;
+  --color-ink: #0b1220;
+  --color-muted: #535e70;
+  --color-line: #e1e6ee;
+  --color-field: #8a94a6;
+  --color-page: #f4f6fa;
   --color-alarm: #b3261e;
+
+  /* Emerald: bright for dark surfaces and buttons, deep for text and marks on light ones. */
+  --color-accent: #10b981;
+  --color-accent-bright: #34d399;
+  --color-accent-deep: #047857;
+  /* A pale mint for highlights such as "Our guess" and the recommended model. */
+  --color-tape: #d1fae5;
+  --color-haze: #a5b0c4;
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --breakpoint-xs: 26rem;
@@ -37,9 +50,15 @@
     text-wrap: pretty;
   }
 
+  /* Emerald 600 reads at over 3:1 on both the night and the paper surfaces. */
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid #059669;
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-bright);
+    color: var(--color-night);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,6 +70,7 @@
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -63,9 +83,61 @@
   letter-spacing: -0.025em;
 }
 
-/* Spend that a lever removes. The one place the hazard stripes are allowed to appear. */
+/* The dark stage. Text on it is light; the canvas behind it is decoration. */
+@utility stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* One cheap gradient on phones, where painting soft radial glows took longer than the page itself. */
+  background: linear-gradient(170deg, #0a1a1a 0%, var(--color-night) 55%);
+  color: #fff;
+
+  @media (min-width: 768px) {
+    background:
+      radial-gradient(60rem 30rem at 80% -10%, rgb(16 185 129 / 0.16), transparent 60%),
+      radial-gradient(50rem 30rem at 0% 110%, rgb(56 189 248 / 0.08), transparent 60%),
+      var(--color-night);
+  }
+}
+
+/* Numbers that are savings. */
+@utility money {
+  background: linear-gradient(100deg, #a7f3d0 0%, #34d399 45%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Raised panel on the dark stage. No backdrop blur: on phones it cost half a second of main thread. */
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(180deg, rgb(18 26 42 / 0.82), rgb(10 16 28 / 0.78));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 16px 40px -20px rgb(0 0 0 / 0.6);
+}
+
+/* A white card on paper. */
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(11 18 32 / 0.04),
+    0 12px 32px -18px rgb(11 18 32 / 0.18);
+}
+
+/* Small uppercase label above a headline. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Spend that a lever removes. The one place these stripes are allowed to appear. */
 @utility stripes {
-  background: repeating-linear-gradient(-45deg, var(--color-ink) 0 5px, var(--color-tape) 5px 12px);
+  background: repeating-linear-gradient(-45deg, #059669 0 5px, #a7f3d0 5px 10px);
 }
 
 @utility control {
@@ -73,9 +145,18 @@
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-field);
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   background-color: #fff;
   color: var(--color-ink);
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+
+  &:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgb(16 185 129 / 0.25);
+    outline: none;
+  }
 
   &:user-invalid,
   &[aria-invalid="true"] {
@@ -84,20 +165,43 @@
   }
 }
 
+/* The same field on the dark stage. */
+@utility control-dark {
+  border-color: rgb(255 255 255 / 0.22);
+  background-color: rgb(6 10 19 / 0.55);
+  color: #fff;
+
+  &::placeholder {
+    color: var(--color-haze);
+  }
+
+  &:focus {
+    border-color: var(--color-accent-bright);
+    box-shadow: 0 0 0 3px rgb(52 211 153 / 0.25);
+  }
+}
+
 @utility button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 2px solid var(--color-ink);
-  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
   transition:
-    background-color 120ms,
-    color 120ms;
+    background-color 150ms,
+    color 150ms,
+    box-shadow 150ms,
+    transform 150ms;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
   &:disabled {
     cursor: progress;
@@ -105,22 +209,30 @@
   }
 }
 
+/* Emerald with night text: 8:1 contrast, and it glows on the dark stage. */
 @utility button-solid {
-  background-color: var(--color-ink);
-  color: #fff;
+  background-color: var(--color-accent);
+  color: var(--color-night);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 8px 24px -8px rgb(16 185 129 / 0.55);
 
   &:hover:not(:disabled) {
-    background-color: #333a49;
+    background-color: var(--color-accent-bright);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 10px 30px -6px rgb(52 211 153 / 0.65);
   }
 }
 
+/* Outline in the surrounding text colour, so it works on both surfaces. */
 @utility button-plain {
+  border-color: currentColor;
   background-color: transparent;
-  color: var(--color-ink);
+  color: inherit;
 
   &:hover:not(:disabled) {
-    background-color: var(--color-ink);
-    color: #fff;
+    background-color: rgb(127 140 160 / 0.16);
   }
 }
 
@@ -134,11 +246,25 @@
   }
 }
 
-/* The removed spend lifts off the bill once, then floats. Off for reduced motion (see base layer). */
+/* The live backdrop fades in once WebGL has drawn its first frame. */
+.backdrop {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+
+  &[data-ready] {
+    opacity: 1;
+  }
+}
+
+/* The removed spend lifts off the bill once, then floats. */
 .bill-slab {
   animation:
     bill-lift 900ms 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
     bill-float 4s 1.2s ease-in-out infinite alternate;
+}
+
+.bill-ghost {
+  animation: bill-ghost 900ms 300ms ease both;
 }
 
 @keyframes bill-lift {
@@ -146,23 +272,32 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-26px);
+    transform: translateY(-34px);
   }
 }
 
 @keyframes bill-float {
   from {
-    transform: translateY(-26px);
+    transform: translateY(-34px);
   }
   to {
-    transform: translateY(-34px);
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes bill-ghost {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bill-slab {
     animation: none;
-    transform: translateY(-26px);
+    transform: translateY(-34px);
   }
 }
 
@@ -173,5 +308,20 @@ body:has([data-embed]) {
 
   & > footer {
     display: none;
+  }
+}
+
+/*
+ * Soft shadows are for wide screens only. On a throttled phone, painting the panel, card, button and
+ * glow shadows together held the page up for over a second (Lighthouse blocking time 1.5 s → 0.1 s).
+ * Borders keep the edges visible. Field focus rings are not touched.
+ */
+@media (max-width: 767px) {
+  .glass,
+  .card,
+  .button-solid,
+  .button-solid:hover,
+  .glow {
+    box-shadow: none;
   }
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Report } from "@/lib/engine/types";
 import { formatPercent, formatUsd } from "@/lib/format";
+import { Backdrop } from "@/components/Backdrop";
 import { BillBlock } from "./BillBlock";
 import { LeadForm } from "./LeadForm";
 import { LineCard } from "./LineCard";
@@ -21,13 +22,14 @@ export function ReportView({ report, saved }: Props) {
 
   return (
     <>
-      <section className="bg-tape px-5 pt-8 pb-10 sm:px-8 sm:pt-12 sm:pb-14">
+      <section className="stage px-5 pt-10 pb-12 sm:px-8 sm:pt-16 sm:pb-20">
+        <Backdrop />
         <div className="mx-auto grid max-w-6xl items-center gap-x-12 lg:grid-cols-[1fr_17rem]">
           <div>
             {isEfficient ? (
               <>
                 <Title className="wide text-5xl leading-[0.95] sm:text-8xl">Not overkill</Title>
-                <p className="mt-5 max-w-2xl text-lg sm:text-xl">
+                <p className="mt-5 max-w-2xl text-lg text-white/80 sm:text-xl">
                   This setup costs {formatUsd(report.currentMonthly)} a month and is already
                   efficient.{" "}
                   {report.monthlySavings >= 1
@@ -37,15 +39,18 @@ export function ReportView({ report, saved }: Props) {
               </>
             ) : (
               <Title>
-                <span className="block text-lg font-semibold sm:text-xl">Possible savings</span>
-                <span className="wide mt-1 block text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
+                <span className="eyebrow flex items-center gap-2 text-accent-bright">
+                  <span className="size-1.5 rounded-full bg-accent-bright glow shadow-[0_0_12px_#34d399]" />
+                  Possible savings
+                </span>
+                <span className="wide money mt-3 block pb-2 text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
                   {formatUsd(report.annualSavings)}
                 </span>
-                <span className="wide block text-2xl sm:text-4xl">a year</span>
+                <span className="wide block text-2xl text-white/90 sm:text-4xl">a year</span>
               </Title>
             )}
             {!isEfficient && (
-              <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-5 sm:gap-x-16">
+              <dl className="glass mt-9 flex flex-wrap gap-x-10 gap-y-4 rounded-2xl px-5 py-4 sm:gap-x-14 sm:px-7">
                 <Headline
                   label="Spend today"
                   value={`${formatUsd(report.currentMonthly)} a month`}
@@ -83,7 +88,7 @@ export function ReportView({ report, saved }: Props) {
                 Per month, applied top to bottom. Each step is worked out on what the one before it
                 left, so nothing is counted twice.
               </p>
-              <div className="mt-6 rounded-lg bg-white p-5 sm:p-8">
+              <div className="card mt-6 p-5 sm:p-8">
                 <Waterfall report={report} />
               </div>
             </section>
@@ -137,7 +142,7 @@ export function ReportView({ report, saved }: Props) {
 function Headline({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-sm font-semibold">{label}</dt>
+      <dt className="text-sm font-semibold text-haze">{label}</dt>
       <dd className="mt-0.5 text-xl font-bold tabular-nums sm:text-2xl">{value}</dd>
     </div>
   );
@@ -145,20 +150,21 @@ function Headline({ label, value }: { label: string; value: string }) {
 
 function MeterlineOffer({ report, saved }: Props) {
   return (
-    <section className="rounded-lg bg-ink p-6 text-white sm:p-10">
+    <section className="stage rounded-2xl p-6 sm:p-10">
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <h2 className="wide text-2xl sm:text-4xl">
-            Meterline can take off another {formatUsd(report.meterlineMonthly)} a month
+            Meterline can take off another{" "}
+            <span className="money">{formatUsd(report.meterlineMonthly)} a month</span>
           </h2>
-          <p className="mt-4 text-lg">
+          <p className="mt-4 text-lg text-white/80">
             Meterline sells committed API capacity at 20% off list price, and its gateway does the
             routing for you. That is on top of the {formatUsd(report.monthlySavings)} above, and not
             included in it.
           </p>
         </div>
         {saved && (
-          <div className="rounded-lg bg-tape p-5 text-ink sm:p-6">
+          <div className="rounded-xl bg-white p-5 text-ink sm:p-6">
             {saved.meetingUrl ? (
               <>
                 <p className="mb-4 text-lg font-bold">Go through this report with us.</p>

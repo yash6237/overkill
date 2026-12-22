@@ -19,6 +19,7 @@ import {
   toWorkload,
   type DraftLine,
 } from "./draft";
+import { Backdrop } from "@/components/Backdrop";
 import { IntakeBox } from "./IntakeBox";
 import { LineEditor } from "./LineEditor";
 import { UsageImport } from "./UsageImport";
@@ -129,8 +130,9 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <section className="bg-tape px-5 pt-8 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <section className="stage px-5 pt-10 pb-14 sm:px-8 sm:pt-20 sm:pb-24">
+        <Backdrop />
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           {children}
           <IntakeBox onRead={applyIntake} />
         </div>
@@ -155,8 +157,9 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
           {guesses > 0 && (
             <p className="mt-2 max-w-2xl text-muted">
               Values marked{" "}
-              <span className="bg-tape px-1.5 py-0.5 font-bold text-ink">Our guess</span> were not
-              in your description or file. Nothing is calculated until you press the button.
+              <span className="rounded-sm bg-tape px-1.5 py-0.5 font-bold text-ink">Our guess</span>{" "}
+              were not in your description or file. Nothing is calculated until you press the
+              button.
             </p>
           )}
 
@@ -199,7 +202,7 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
                     type="checkbox"
                     checked={draft.excludedProviders.includes(provider)}
                     onChange={() => toggleProvider(provider)}
-                    className="size-5 accent-ink"
+                    className="size-5 accent-accent-deep"
                   />
                   {PROVIDERS[provider].name}
                 </label>

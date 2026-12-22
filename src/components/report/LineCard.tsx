@@ -18,7 +18,7 @@ export function LineCard({ result, index, reportId }: Props) {
   const publicLabel = line.label || TASK_LABELS[line.task];
 
   return (
-    <article className="rounded-lg bg-white p-5 sm:p-8">
+    <article className="card p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
         <div className="max-w-2xl">
           <h3 className="text-xl font-bold">
@@ -44,7 +44,9 @@ export function LineCard({ result, index, reportId }: Props) {
                   →
                 </span>
                 <span className="sr-only">switch to</span>
-                <span className="bg-tape px-1.5 py-0.5">{recommended.name}</span>
+                <span className="rounded-sm bg-tape px-1.5 py-0.5 text-accent-deep">
+                  {recommended.name}
+                </span>
               </>
             ) : (
               <>Keep {current.name}</>
@@ -121,7 +123,7 @@ function Figure({ label, value }: { label: string; value: number }) {
 function Option({ option }: { option: ModelOption }) {
   const model = getModel(option.modelId);
   return (
-    <li className={`border-t-4 pt-3 ${option.isRecommended ? "border-ink" : "border-line"}`}>
+    <li className={`border-t-4 pt-3 ${option.isRecommended ? "border-accent" : "border-line"}`}>
       <p className="font-bold">
         {model.name}
         {option.isRecommended && <span className="sr-only"> (recommended)</span>}

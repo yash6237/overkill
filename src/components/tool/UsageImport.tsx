@@ -84,7 +84,7 @@ export function UsageImport({
   }
 
   return (
-    <details className="mt-4 rounded-lg border border-line px-5 py-3">
+    <details className="card mt-4 px-5 py-3">
       <summary className="cursor-pointer py-1 font-semibold">
         Fill this in from a usage file (OpenAI or Anthropic console)
       </summary>
