@@ -6,7 +6,7 @@ npx vitest run tests/engine.test.ts    # one file
 npm run check                          # lint, type-check and tests, as in CI
 ```
 
-There are 58 test cases in 6 files. They need no network, API key or database: server tests run the real SQL on an
+There are 67 test cases in 8 files. They need no network, API key or database: server tests run the real SQL on an
 in-memory Postgres. CI also runs a production build on every push.
 
 ## `tests/engine.test.ts`: recommendations and totals
@@ -68,6 +68,25 @@ in-memory Postgres. CI also runs a production build on every push.
 | save the same person once per report | Duplicate leads |
 | are linked from the email with matching numbers | Email content |
 
+## `tests/usage-import.test.ts`: filling the form from a usage CSV
+
+| Test | What it covers |
+|---|---|
+| handles quotes, doubled quotes, commas inside quotes and CRLF | The CSV reader |
+| matches dated snapshots, display names and provider prefixes to our catalog | `gpt-4o-2024-08-06` is GPT-4o; unknown models are not guessed |
+| adds up OpenAI rows per model, keeps cached tokens inside input and measures batch share | OpenAI counts cached tokens inside input |
+| adds Anthropic's separate cache columns to input and reports missing request counts | Anthropic reports them separately and has no request counts |
+| rejects files without a model column or without token columns | Clear messages instead of wrong numbers |
+| turns totals into per-request averages and asks for requests when the file has none | Averages, and no invented request counts |
+| marks task and quality as guesses and caching already in use | A file cannot say what a model is used for |
+
+## `tests/prefill.test.ts`: numbers handed over by the embeddable calculator
+
+| Test | What it covers |
+|---|---|
+| reads back exactly what the calculator wrote | Round trip |
+| ignores unknown models, unknown tasks and numbers that are not positive whole numbers | The URL hash is untrusted input |
+
 ## `tests/catalog.test.ts` and `tests/format.test.ts`
 
 | Test | What it covers |
@@ -80,5 +99,5 @@ in-memory Postgres. CI also runs a production build on every push.
 
 ## Not covered by automated tests
 
-The pages themselves. I checked them with a browser script (form, reload, report, sharing, small screens) and by
+The pages themselves, the 3D block on the report and the embed script. I checked them with a browser script (form, reload, report, sharing, small screens) and by
 looking at screenshots. The live Claude call is replaced by a stand-in in tests.

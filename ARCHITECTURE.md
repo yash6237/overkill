@@ -12,6 +12,8 @@ flowchart LR
   engine --> db[(Postgres)]
   db --> page["/r/id: report page"]
   db --> card[Social image]
+  csv[Usage CSV] -->|read in the browser| form
+  embed["/embed in a blog's iframe"] -->|numbers in the URL hash| form
   page -->|POST /api/leads| leads[Lead saved, email sent]
   leads --> db
 ```
@@ -29,6 +31,18 @@ flowchart LR
    the engine and stores the workload and result under a random 16-character ID.
 5. The browser opens `/r/<id>`. The page and its social image both read that stored result, so they always agree.
 6. If saving fails, the browser runs the same engine itself and shows the results without a link.
+
+Two other ways in skip the LLM completely:
+
+- **A usage CSV** from the OpenAI or Anthropic console (`src/lib/usage-import`). It is parsed in the browser and
+  never uploaded, so there is nothing to rate-limit and no privacy question. Neither console documents its export
+  columns, so columns are found by name from a list that covers both providers' usage API field names. OpenAI counts
+  cached tokens inside input; Anthropic lists uncached input, cache reads and cache writes separately, and has no
+  request counts, so the visitor is asked for those instead of us inventing them.
+- **The embeddable calculator** (`/embed`, added to a page by `public/embed.js`). It runs the same engine in the
+  reader's browser for one workload and counts only the cheaper-model saving, so with the same inputs the full report
+  can only show more. "Full breakdown" opens the tool with the numbers in the URL hash, which never reaches a server
+  and is checked before use. Only `/embed` may be framed; every other page sends `frame-ancestors 'none'`.
 
 The engine (`src/lib/engine`) is plain TypeScript with no network calls, which is why it runs in both places. One
 workload line takes about 0.25 ms.

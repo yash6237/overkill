@@ -22,3 +22,25 @@ Talk to the first potential user.
 - "Savings" excludes Meterline's 20%, which is shown separately. Mixing them would make the tool look like an advert.
 - A setup also counts as efficient when savings are under 5% of the bill, even if that is more than $50 a month.
 - Workload names can identify a customer, so I treat them like an email address and keep them off public reports.
+
+## Day 2 -- 2026-12-22
+**Hours worked:** TODO
+**Shipped today:** Two ways in that need no typing and no LLM. First, a usage CSV from the OpenAI or Anthropic console
+fills in the form; the file is read in the browser and never uploaded. Second, an embeddable calculator: a blogger adds
+one script tag, readers see the cheaper-model saving for one workload, and "Full breakdown" opens the tool with their
+numbers filled in. The report page now shows the bill as a 3D block whose removed share lifts off (plain SVG, no
+JavaScript). 67 tests pass. Lighthouse mobile on a local production build: home 96/100/100, embed 90/100/100,
+methodology 93/100/100. Draft launch thread in docs/LAUNCH.md.
+**Learned:** Neither console documents the columns of its usage export, and the two disagree on what "input tokens"
+means: OpenAI counts cached tokens inside it, Anthropic lists cache reads and writes separately. Anthropic's usage data
+also has no request counts, so per-request averages cannot be worked out from the file alone.
+**Stuck on:** The CSV reader is tested against files shaped like the providers' usage API fields, not against a real
+export, because I have no console account with usage on it. The report page could not be measured with Lighthouse on
+the production build, because production mode needs a real DATABASE_URL.
+**Tomorrow:** Deploy (GitHub, Vercel, Neon, Resend), then run real descriptions and a real usage export through the
+live site and fix what breaks. Measure the report page with Lighthouse on the deployed URL.
+
+**Assumptions made today, because we cannot ask questions:**
+- A usage file shows volumes, not purpose, so task and quality are always marked as guesses for the visitor to set.
+- When a file has no request counts, we ask for them rather than assume an average prompt length.
+- The embed counts only the cheaper-model saving. With the same inputs and quality, the full report can only show more.

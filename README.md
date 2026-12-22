@@ -61,6 +61,19 @@ sends people to the form, and emails are skipped.
    counters. One database is one thing to set up, and a single SQL statement is enough to make the budget safe
    when requests arrive together. It is the first thing to change at scale.
 
+## Beyond the MVP
+
+- **Usage import.** "Fill this in from a usage file" reads a CSV exported from the OpenAI or Anthropic console, in
+  the browser. Task and quality are marked as guesses, because a usage file cannot say what a model is for.
+- **Embeddable calculator.** A blogger can add the tool to a post with one line:
+
+  ```html
+  <script src="https://YOUR-DEPLOYMENT/embed.js" async></script>
+  ```
+
+  It shows the cheaper-model saving for one workload and links to the full report with the numbers filled in.
+- **Launch post.** A draft X thread is in [docs/LAUNCH.md](docs/LAUNCH.md).
+
 ## Documents
 
 [Architecture](ARCHITECTURE.md) · [Build log](BUILD_LOG.md) · [Retro](RETRO.md) · [Tests](TESTS.md) ·
