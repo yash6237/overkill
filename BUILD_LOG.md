@@ -3,7 +3,7 @@
 One entry per day, written on that day.
 
 ## Day 1 -- 2026-12-21
-**Hours worked:** TODO
+**Hours worked:** 1 (about 0.8 hours of active work between 14:08 and 16:21 IST, measured from the timestamps of my working session)
 **Shipped today:** The whole path from input to shared report, running locally. Prices for 31 models read from the
 providers' own pages, quality tiers calculated from public benchmarks, the cost engine, the plain-English intake with
 its limits and fallbacks, the form, the results page, share links with a social image, lead capture and the
@@ -24,7 +24,7 @@ Talk to the first potential user.
 - Workload names can identify a customer, so I treat them like an email address and keep them off public reports.
 
 ## Day 2 -- 2026-12-22
-**Hours worked:** TODO
+**Hours worked:** 2 (about 1.7 hours of active work between 18:54 and 22:38 IST, measured the same way; the rest was waiting on account logins)
 **Shipped today:** Two ways in that need no typing and no LLM. First, a usage CSV from the OpenAI or Anthropic console
 fills in the form; the file is read in the browser and never uploaded. Second, an embeddable calculator: a blogger adds
 one script tag, readers see the cheaper-model saving for one workload, and "Full breakdown" opens the tool with their
