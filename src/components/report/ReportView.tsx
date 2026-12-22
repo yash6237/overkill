@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Report } from "@/lib/engine/types";
 import { formatPercent, formatUsd } from "@/lib/format";
+import { BillBlock } from "./BillBlock";
 import { LeadForm } from "./LeadForm";
 import { LineCard } from "./LineCard";
 import { ShareBar } from "./ShareBar";
@@ -21,40 +22,53 @@ export function ReportView({ report, saved }: Props) {
   return (
     <>
       <section className="bg-tape px-5 pt-8 pb-10 sm:px-8 sm:pt-12 sm:pb-14">
-        <div className="mx-auto max-w-6xl">
-          {isEfficient ? (
-            <>
-              <Title className="wide text-5xl leading-[0.95] sm:text-8xl">Not overkill</Title>
-              <p className="mt-5 max-w-2xl text-lg sm:text-xl">
-                This setup costs {formatUsd(report.currentMonthly)} a month and is already
-                efficient.{" "}
-                {report.monthlySavings >= 1
-                  ? `We found ${formatUsd(report.monthlySavings)} a month to save, which is probably not worth your time.`
-                  : "We found nothing worth changing."}
-              </p>
-            </>
-          ) : (
-            <Title>
-              <span className="block text-lg font-semibold sm:text-xl">Possible savings</span>
-              <span className="wide mt-1 block text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
-                {formatUsd(report.annualSavings)}
-              </span>
-              <span className="wide block text-2xl sm:text-4xl">a year</span>
-            </Title>
-          )}
+        <div className="mx-auto grid max-w-6xl items-center gap-x-12 lg:grid-cols-[1fr_17rem]">
+          <div>
+            {isEfficient ? (
+              <>
+                <Title className="wide text-5xl leading-[0.95] sm:text-8xl">Not overkill</Title>
+                <p className="mt-5 max-w-2xl text-lg sm:text-xl">
+                  This setup costs {formatUsd(report.currentMonthly)} a month and is already
+                  efficient.{" "}
+                  {report.monthlySavings >= 1
+                    ? `We found ${formatUsd(report.monthlySavings)} a month to save, which is probably not worth your time.`
+                    : "We found nothing worth changing."}
+                </p>
+              </>
+            ) : (
+              <Title>
+                <span className="block text-lg font-semibold sm:text-xl">Possible savings</span>
+                <span className="wide mt-1 block text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
+                  {formatUsd(report.annualSavings)}
+                </span>
+                <span className="wide block text-2xl sm:text-4xl">a year</span>
+              </Title>
+            )}
+            {!isEfficient && (
+              <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-5 sm:gap-x-16">
+                <Headline
+                  label="Spend today"
+                  value={`${formatUsd(report.currentMonthly)} a month`}
+                />
+                <Headline
+                  label="Optimised"
+                  value={`${formatUsd(report.optimisedMonthly)} a month`}
+                />
+                <Headline
+                  label="Saved"
+                  value={`${formatUsd(report.monthlySavings)} a month (${formatPercent(savedShare)})`}
+                />
+              </dl>
+            )}
+            {saved && (
+              <div className="mt-8">
+                <ShareBar url={saved.url} message={shareMessage(report)} />
+              </div>
+            )}
+          </div>
           {!isEfficient && (
-            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-5 sm:gap-x-16">
-              <Headline label="Spend today" value={`${formatUsd(report.currentMonthly)} a month`} />
-              <Headline label="Optimised" value={`${formatUsd(report.optimisedMonthly)} a month`} />
-              <Headline
-                label="Saved"
-                value={`${formatUsd(report.monthlySavings)} a month (${formatPercent(savedShare)})`}
-              />
-            </dl>
-          )}
-          {saved && (
-            <div className="mt-8">
-              <ShareBar url={saved.url} message={shareMessage(report)} />
+            <div className="hidden justify-center lg:flex">
+              <BillBlock report={report} />
             </div>
           )}
         </div>
