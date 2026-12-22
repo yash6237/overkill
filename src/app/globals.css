@@ -312,7 +312,7 @@ body:has([data-embed]) {
 }
 
 /*
- * Soft shadows are for wide screens only. On a throttled phone, painting the panel, card, button and
+ * Soft shadows and gradient text are for wide screens only. On a throttled phone, painting the panel, card, button and
  * glow shadows together held the page up for over a second (Lighthouse blocking time 1.5 s → 0.1 s).
  * Borders keep the edges visible. Field focus rings are not touched.
  */
@@ -323,5 +323,11 @@ body:has([data-embed]) {
   .button-solid:hover,
   .glow {
     box-shadow: none;
+  }
+
+  /* Gradient-clipped text is costly to paint at headline size, so phones get the solid colour. */
+  .money {
+    background: none;
+    color: var(--color-accent-bright);
   }
 }
