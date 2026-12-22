@@ -27,6 +27,8 @@ export interface Draft {
   description: string;
   lines: DraftLine[];
   excludedProviders: ProviderId[];
+  /** Set only on the visit that arrived from the embeddable calculator. Never saved. */
+  handedOver?: true;
 }
 
 export type NumberField = "requestsPerMonth" | "inputTokens" | "outputTokens";

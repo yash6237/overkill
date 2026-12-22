@@ -165,3 +165,13 @@
     transform: translateY(-26px);
   }
 }
+
+/* The embeddable calculator runs inside an iframe on someone else's page: no footer, no page colour. */
+body:has([data-embed]) {
+  background: transparent;
+  min-height: 0;
+
+  & > footer {
+    display: none;
+  }
+}

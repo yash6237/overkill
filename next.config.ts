@@ -13,9 +13,17 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "X-Frame-Options", value: "DENY" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       ],
+    },
+    // Only the calculator may be shown inside other sites. Everything else refuses to be framed.
+    {
+      source: "/:path((?!embed$).*)",
+      headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }],
+    },
+    {
+      source: "/embed",
+      headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
     },
   ],
 };

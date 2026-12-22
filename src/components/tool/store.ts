@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { findModel } from "@/lib/catalog";
+import { readPrefill } from "@/lib/prefill";
 import { emptyLine, type Draft } from "./draft";
 
 const KEY = "overkill:draft:v1";
@@ -25,15 +26,44 @@ function load(): Draft {
   }
 }
 
-const getSnapshot = () => (current ??= load());
+/** The embeddable calculator links here with one workload in the hash. It replaces the saved form. */
+function loadWithHandover(): Draft {
+  const saved = load();
+  const prefill = readPrefill(window.location.hash);
+  if (!prefill) return saved;
+  history.replaceState(null, "", window.location.pathname + "#workload");
+  const draft: Draft = {
+    ...saved,
+    lines: [
+      {
+        ...emptyLine(crypto.randomUUID()),
+        modelId: prefill.modelId,
+        task: prefill.task,
+        requestsPerMonth: prefill.requestsPerMonth.toLocaleString("en-US"),
+        inputTokens: prefill.inputTokens.toLocaleString("en-US"),
+        outputTokens: prefill.outputTokens.toLocaleString("en-US"),
+      },
+    ],
+  };
+  save(draft);
+  return { ...draft, handedOver: true };
+}
 
-export function updateDraft(change: (draft: Draft) => Draft): void {
-  current = change(getSnapshot());
+function save(draft: Draft): void {
+  const kept = { ...draft };
+  delete kept.handedOver;
   try {
-    localStorage.setItem(KEY, JSON.stringify(current));
+    localStorage.setItem(KEY, JSON.stringify(kept));
   } catch {
     // Private mode or full storage: the form still works, it just will not survive a reload.
   }
+}
+
+const getSnapshot = () => (current ??= loadWithHandover());
+
+export function updateDraft(change: (draft: Draft) => Draft): void {
+  current = change(getSnapshot());
+  save(current);
   listeners.forEach((notify) => notify());
 }
 

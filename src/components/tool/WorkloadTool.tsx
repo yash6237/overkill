@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROVIDERS, PROVIDER_IDS, type ProviderId } from "@/lib/catalog";
 import type { Report } from "@/lib/engine";
 import type { IntakeField, IntakeLine } from "@/lib/intake/schema";
@@ -39,6 +39,13 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
   const [notice, setNotice] = useState("");
   const [unsaved, setUnsaved] = useState<Report | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // Numbers handed over by the embeddable calculator: show them first.
+  useEffect(() => {
+    if (!draft.handedOver) return;
+    heading.current?.focus();
+    heading.current?.scrollIntoView();
+  }, [draft.handedOver]);
 
   const guesses = draft.lines.reduce((total, line) => total + line.inferred.length, 0);
 
@@ -140,7 +147,10 @@ export function WorkloadTool({ children }: { children: React.ReactNode }) {
             Your workload
           </h2>
           <p role="status" className="mt-2 max-w-2xl text-muted">
-            {notice || "One card for each job you use an LLM for. We save this in your browser."}
+            {notice ||
+              (draft.handedOver
+                ? "We brought your numbers over. Set quality, caching and batching, then press the button."
+                : "One card for each job you use an LLM for. We save this in your browser.")}
           </p>
           {guesses > 0 && (
             <p className="mt-2 max-w-2xl text-muted">
