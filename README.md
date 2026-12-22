@@ -6,7 +6,7 @@ engineering leads at startups with a growing API bill, and it brings Meterline (
 discounted API capacity) people who already know what they could save.
 
 **Live:** https://overkill-pi.vercel.app
-**Demo video:** TODO: add the link
+**Demo video:** [97-second walkthrough of the live site](https://github.com/yash6237/overkill/blob/main/docs/demo.mp4) (captioned, no sound)
 
 | | |
 |---|---|

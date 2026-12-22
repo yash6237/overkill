@@ -80,6 +80,12 @@ It made a smaller mistake of the same kind the same day: it replaced a configura
 on Tailwind. The build still said "compiled successfully", and only the warnings above that line showed the styles were
 missing.
 
+On Day 2 it reported "lint, type-check and tests pass" and pushed. The first CI run on GitHub failed the type-check:
+`LayoutProps` and `PageProps` did not exist. Next.js writes those types into `.next` during a build, and they were
+lying around on my machine from earlier builds, so the local check was quietly using leftovers. The fix was to run
+`next typegen` before `tsc`, and the proof was a fresh clone with no `.next` folder passing the same command. The lesson
+is the same as above: a check that passes on my machine has only proved that my machine is in a good state.
+
 TODO (Yash): add a mistake that you caught yourself.
 
 ## 5. Self-rating
