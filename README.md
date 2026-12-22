@@ -5,7 +5,7 @@ what you run, and it works out what to switch, cache, batch or route, and what e
 engineering leads at startups with a growing API bill, and it brings Meterline (a fictional seller of
 discounted API capacity) people who already know what they could save.
 
-**Live:** TODO: add the deployed URL
+**Live:** https://overkill-pi.vercel.app
 **Demo video:** TODO: add the link
 
 | | |
