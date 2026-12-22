@@ -35,6 +35,7 @@ methodology 93/100/100. Draft launch thread in docs/LAUNCH.md.
 means: OpenAI counts cached tokens inside it, Anthropic lists cache reads and writes separately. Anthropic's usage data
 also has no request counts, so per-request averages cannot be worked out from the file alone.
 **Deployed today:** https://overkill-pi.vercel.app (Vercel, with a Neon Postgres). Lighthouse mobile on the live URL: home 99, report 98, embed 99, methodology 100; accessibility and best practices 100 on all four. CI is green after a fix: route types are now generated before type-checking.
+**Also today:** recorded a 97-second captioned walkthrough of the live site (form, report, methodology, embed). It is not uploaded yet.
 **Stuck on:** The plain-English box is switched off live until an Anthropic API key is added, and report emails are skipped until a Resend key is added. The CSV reader is tested against files shaped like the providers' usage API fields, not against a real
 export, because I have no console account with usage on it.
 **Tomorrow:** Add the API keys, run real descriptions and a real usage export through the live site and fix what

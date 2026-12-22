@@ -10,8 +10,9 @@ discounted API capacity) people who already know what they could save.
 
 | | |
 |---|---|
-| ![Landing page with the plain-English box](docs/screenshots/home.png) | ![Report showing $51,786 a year in possible savings](docs/screenshots/report.png) |
+| ![Landing page with the plain-English box](docs/screenshots/home.png) | ![Report showing $20,373 a year in possible savings, with the bill drawn as a 3D block](docs/screenshots/report.png) |
 | ![One workload with its recommended changes and best three models](docs/screenshots/workload.png) | ![Image shown when a report link is shared](docs/screenshots/social-card.png) |
+| ![The report on a phone](docs/screenshots/report-mobile.png) | ![The embeddable calculator inside a blog post](docs/screenshots/embed.png) |
 
 ## Quick start
 
